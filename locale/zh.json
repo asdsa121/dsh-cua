@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "白饭的手（Win32 直调）",
+    "description": "截屏、点击、按键、切窗口、滚轮，全部直接调 Win32：BitBlt 截图、SendInput 发键鼠、DwmGetWindowAttribute 量窗口。一次截图约 180 毫秒。"
+  }
+}

@@ -1,0 +1,7 @@
+- insert:
+    - id: dsh-cua
+      name: dsh-cua
+      config:
+        hud: true
+        hudPort: 17802
+        hudAlpha: 200

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "White Rice Hands (direct Win32)",
+    "description": "Screen capture, clicking, key presses, window focus and scrolling through Win32 calls: BitBlt capture, SendInput events, DwmGetWindowAttribute bounds. About 180 ms per screenshot."
+  }
+}

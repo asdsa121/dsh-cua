@@ -1,0 +1,51 @@
+{
+  "name": "dsh-cua",
+  "version": "0.1.7",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "hud.cjs",
+    "core.cjs",
+    "engine.cjs",
+    "server.cjs",
+    "type.cjs",
+    "README.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "koffi": "2.16.4",
+    "jpeg-js": "0.4.4"
+  },
+  "description": "让 DSH 直接操作 Windows 桌面：截屏、点鼠标、拖窗口、敲键盘，走 Win32 原生 API",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "cua",
+    "computer-use",
+    "win32",
+    "automation"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "白饭大王",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asdsa121/dsh-cua.git"
+  },
+  "homepage": "https://github.com/asdsa121/dsh-cua"
+}
