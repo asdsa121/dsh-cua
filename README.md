@@ -19,7 +19,10 @@ cd %USERPROFILE%\.dsh\plugins\dsh-cua
 npm install
 
 # 3. 让 DSH 认它
-dsh plugin --profile desktop add dsh-cua
+#    注意：npm 上没有这个包，别直接写 add dsh-cua
+#    a) 界面：设置 → 插件 → 添加插件，选这个目录
+#    b) 命令行给目录（个别版本要 file: 前缀，两种都试一下）
+dsh plugin --profile desktop add "%USERPROFILE%\.dsh\plugins\dsh-cua"
 
 # 4. 重启 DSH
 ```
@@ -83,6 +86,19 @@ node engine.cjs scroll -3
 node engine.cjs focus "记事本"
 node engine.cjs zoom 100 100 300 200 4 out.jpg
 ```
+
+## 悬浮条
+
+插件自带一条屏幕顶部的横条，在它动手的时候显示「正在截图看屏幕」「正在点击鼠标」这类状态，**装完默认是关的**。要开就改 `cordis.patch.yml`：
+
+```yaml
+config:
+  hud: true
+  hudPort: 17802   # 本机回环端口，被占用就换一个
+  hudAlpha: 200    # 0 全透明，255 不透明
+```
+
+改完重启 DSH。它只是个提示，关着不影响任何工具。
 
 ## 已知限制
 
