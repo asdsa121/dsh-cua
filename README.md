@@ -92,6 +92,7 @@ node engine.cjs zoom 100 100 300 200 4 out.jpg
 - **`cua_type` / `cua_paste` 走剪贴板**，所以：①会覆盖你当前的剪贴板内容 ②如果目标程序不允许粘贴就不行。
 - **`cua_key` 的 `type` 类输入别用**（会被输入法拦截），要打文字一律用 `cua_type`。
 - **游戏内拖拽**别用 `cua_drag`（分步移动），用 `cua_move` 配合 `holdMs` 或直接发扫描码。
+- **浏览器网页里点不动**（Chrome / Edge / Electron 页面都算）：注进去的鼠标事件页面不认，点完再打字也进不了输入框，键会跑进地址栏。要操作网页别用坐标点击，走 CDP（`--remote-debugging-port`）直接对 DOM 操作。另外 Chrome 136 起，远程调试端口必须配一个**非默认**的 `--user-data-dir` 才生效，不然端口静默不开。
 
 ## 排错
 
@@ -123,6 +124,7 @@ import { homedir, tmpdir } from 'node:os';
 
 - 用 `cua_move` 到目标点，再 `cua_shot`，看红十字是不是落在你要的位置
 - 偏了就用 `cua_zoom` 放大量坐标，别用眼睛估
+- 点完键盘输入还在往地址栏跑，说明页面根本没拿到焦点，不是坐标偏——换 CDP，别再调坐标
 
 ## 安全说明
 
