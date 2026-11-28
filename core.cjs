@@ -92,7 +92,11 @@ const VkKeyScanW = user32.func('short __stdcall VkKeyScanW(uint16_t ch)');
 
 try { SetProcessDpiAwarenessContext(-4); } catch {}
 
-function cursorPos() { const p = { x: 0, y: 0 }; GetCursorPos(p); return p; }
+function cursorPos() {
+  const p = { x: 0, y: 0 }; GetCursorPos(p);
+  const k = dpiScale() || 1;
+  return { x: Math.round(p.x / k), y: Math.round(p.y / k) };
+}
 
 function screenSize() { return { w: GetSystemMetrics(78) || 1920, h: GetSystemMetrics(79) || 1080 }; }
 
@@ -256,7 +260,21 @@ function drag(x1, y1, x2, y2, opts) {
   return { from: { x: x1, y: y1 }, to: { x: x2, y: y2 }, steps, button };
 }
 
-function moveTo(x, y) { if (!SetCursorPos(Math.round(x), Math.round(y))) throw new Error('SetCursorPos 失败'); }
+function moveTo(x, y) {
+  const k = dpiScale();
+  if (!SetCursorPos(Math.round(x * k), Math.round(y * k))) throw new Error('SetCursorPos 失败');
+}
+
+// 截图走物理像素（GetSystemMetrics 78/79），SetCursorPos 走逻辑像素。
+// 桌面 125% 缩放时两者差 0.8，不换算就会整体偏 25%。
+function dpiScale() {
+  try {
+    const phys = screenSize().w || 1920;
+    const logi = GetSystemMetrics(0) || phys;
+    const k = logi / phys;
+    return (k > 0 && k <= 1) ? k : 1;
+  } catch (e) { return 1; }
+}
 
 function mouseEvent(flags, data = 0) {
   const inp = { type: INPUT_MOUSE, _pad: 0, u: { mi: { dx: 0, dy: 0, mouseData: data, dwFlags: flags, time: 0, dwExtraInfo: 0 } } };
@@ -271,9 +289,7 @@ function click(x, y, button = 'left') {
   if (!down) throw new Error('未知按键：' + button);
   mouseEvent(down);
   mouseEvent(up);
-  const p = {};
-  GetCursorPos(p);
-  return { x, y, button, cursor: { x: p.x, y: p.y } };
+  return { x, y, button, cursor: cursorPos() };
 }
 
 function scroll(amount) { mouseEvent(MOUSEEVENTF_WHEEL, (amount * 120) >>> 0); return { amount }; }
