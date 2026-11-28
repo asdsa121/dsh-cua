@@ -37,7 +37,7 @@ export function apply(ctx, config = {}) {
   const cite = (obj) => obj;
 
   // ── 悬浮条：动手时说一句「正在……」，5 秒没动作自己淡出 ──────────────
-  const hudOn = config && config.hud === true;
+  const hudOn = !(config && config.hud === false);
   const hudPort = Number(config && config.hudPort) || 17802;
   const hudAlpha = Math.max(0, Math.min(255, Number(config && config.hudAlpha != null ? config.hudAlpha : 200)));
   let hudChild = null;
