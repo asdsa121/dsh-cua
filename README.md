@@ -1,14 +1,14 @@
-# dsh-cua
+# 🖐️ dsh-cua
 
 让 DSH 里的大肥鱼**直接操作你的 Windows 桌面**——截屏、点鼠标、拖窗口、敲键盘，全部走 Win32 原生 API，不依赖 Playwright、不装浏览器驱动。
 
 > 名字里的 CUA 是 Computer Use Agent 的意思。
 
-## 它能干什么
+## ✨ 它能干什么
 
 一句「帮我打开记事本打个字」「把这个窗口拖到右上角」「看看屏幕上第一个字是什么」，它就能真的做到——**你能用鼠标做的事，它基本都能做**。
 
-## 安装
+## 📥 安装
 
 ```bash
 # 1. 拿到插件目录（解压或 git clone），放到
@@ -29,7 +29,7 @@ dsh plugin --profile desktop add "%USERPROFILE%\.dsh\plugins\dsh-cua"
 
 重启后设置页插件列表里能看到 **dsh-cua**，工具表里多出 11 个 `cua_*` 工具。
 
-### 依赖说明
+### 📦 依赖说明
 
 只有两个，其中一个是原生模块：
 
@@ -43,7 +43,7 @@ dsh plugin --profile desktop add "%USERPROFILE%\.dsh\plugins\dsh-cua"
 1. 换镜像：`npm install --registry=https://registry.npmmirror.com`
 2. 或者从另一台装好的机器把 `node_modules\koffi` 整个目录拷过来（注意 pnpm 的软链要用 `tar -c --dereference` 打包才能带走实体）
 
-## 11 个工具
+## 🧰 11 个工具
 
 | 工具 | 干什么 | 关键参数 |
 |---|---|---|
@@ -59,7 +59,7 @@ dsh plugin --profile desktop add "%USERPROFILE%\.dsh\plugins\dsh-cua"
 | `cua_paste` | `cua_type` 的别名，语义更明确 | `text` `window` |
 | `cua_zoom` | 把屏幕一小块放大 2–8 倍，每 10 像素画网格，方便数格子定位 | `x` `y` `w` `h` `scale` |
 
-### 坐标怎么算
+### 📐 坐标怎么算
 
 **所有坐标都按 `cua_shot` 那张图的像素算**（1920×1080）。DPI 已按每显示器感知处理，125% / 150% 缩放下不用自己换算。
 
@@ -69,7 +69,7 @@ dsh plugin --profile desktop add "%USERPROFILE%\.dsh\plugins\dsh-cua"
 屏幕坐标 = rect.x + 图中x/倍数
 ```
 
-## 命令行（不开 DSH 也能用）
+## 💻 命令行（不开 DSH 也能用）
 
 `engine.cjs` 是独立 CLI，每次都是新进程，改完代码立即生效，适合调试：
 
@@ -87,7 +87,7 @@ node engine.cjs focus "记事本"
 node engine.cjs zoom 100 100 300 200 4 out.jpg
 ```
 
-## 悬浮条
+## 💬 悬浮条
 
 插件自带一条屏幕顶部的横条，在它动手的时候显示「正在截图看屏幕」「正在点击鼠标」这类状态，**装完默认是关的**。要开就改 `cordis.patch.yml`：
 
@@ -100,7 +100,7 @@ config:
 
 改完重启 DSH。它只是个提示，关着不影响任何工具。
 
-## 已知限制
+## ⚠️ 已知限制
 
 - **只支持 Windows**。底层是 `user32` / `gdi32`，没有跨平台实现。
 - **只截主屏**。多显示器下坐标基准可能不对，没测过。
@@ -110,9 +110,9 @@ config:
 - **游戏内拖拽**别用 `cua_drag`（分步移动），用 `cua_move` 配合 `holdMs` 或直接发扫描码。
 - **浏览器网页里点不动**（Chrome / Edge / Electron 页面都算）：注进去的鼠标事件页面不认，点完再打字也进不了输入框，键会跑进地址栏。要操作网页别用坐标点击，走 CDP（`--remote-debugging-port`）直接对 DOM 操作。另外 Chrome 136 起，远程调试端口必须配一个**非默认**的 `--user-data-dir` 才生效，不然端口静默不开。
 
-## 排错
+## 🔧 排错
 
-### 插件装了但「启用失败」
+### 🚫 插件装了但「启用失败」
 
 先看 DSH 控制台的报错。两个历史上踩过的坑：
 
@@ -130,19 +130,19 @@ config:
 import { homedir, tmpdir } from 'node:os';
 ```
 
-### 工具调不动
+### 🧩 工具调不动
 
 1. `cua_windows` 先看目标窗口在不在、是不是最小化
 2. 最小化的窗口要先 `cua_focus` 再操作
 3. 窗口被别的窗口盖住时，点击会打到上层——先 `cua_focus`
 
-### 点了没反应 / 位置偏
+### 🖱️ 点了没反应 / 位置偏
 
 - 用 `cua_move` 到目标点，再 `cua_shot`，看红十字是不是落在你要的位置
 - 偏了就用 `cua_zoom` 放大量坐标，别用眼睛估
 - 点完键盘输入还在往地址栏跑，说明页面根本没拿到焦点，不是坐标偏——换 CDP，别再调坐标
 
-## 安全说明
+## 🛡️ 安全说明
 
 **这个插件能完全控制你的鼠标和键盘。** 装上它等于把桌面交给模型，请自行判断：
 
@@ -150,6 +150,6 @@ import { homedir, tmpdir } from 'node:os';
 - 模型看不到的窗口它也能点（只要坐标对）
 - 建议先在虚拟机或测试账户里试
 
-## 协议
+## 📄 协议
 
 MIT
